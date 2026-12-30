@@ -24,10 +24,29 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'fillOpacity', type: 'number', required: false, default: '0.15', description: 'Area fill opacity (0–1).' },
     { name: 'formatValue', type: 'custom', required: false, description: 'Custom value formatter for y-axis.' },
     { name: 'xLabelCount', type: 'number', required: false, description: 'Max x-axis labels to display.' },
+    {
+      name: 'dotRadius',
+      type: 'number',
+      required: false,
+      default: '3',
+      description: 'Radius of the data point dots in pixels.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      required: false,
+      description: 'Accessible label for the chart. Summarise what the data shows.',
+    },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
   usageExamples: [
     { title: 'Basic', code: `<AreaChart data={[{ label: 'Jan', value: 40 }, { label: 'Feb', value: 65 }, { label: 'Mar', value: 50 }]} />` },
-    { title: 'Multi-series', code: `<AreaChart series={[{ id: 'a', name: 'Revenue', data: [...] }, { id: 'b', name: 'Costs', data: [...] }]} />` },
+    { title: 'Multi-series', code: `<AreaChart series={[{ id: 'a', name: 'Revenue', data: [{ label: 'Jan', value: 40 }, { label: 'Feb', value: 65 }] }, { id: 'b', name: 'Costs', data: [{ label: 'Jan', value: 30 }, { label: 'Feb', value: 35 }] }]} />` },
   ],
   compositionGraph: [],
   accessibility: {

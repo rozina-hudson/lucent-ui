@@ -39,11 +39,13 @@ export default function App() {
 }
 ```
 
+`lucent-ui/styles` holds the default tokens, so server-rendered pages are styled before `LucentProvider` loads. The bundle is marked `'use client'`, so you can render components directly from React Server Components.
+
 ---
 
 ## Components
 
-### Atoms (19)
+### Atoms (29)
 | Component | Description |
 |-----------|-------------|
 | `Button` | Clickable control with `primary`, `secondary`, `ghost`, `danger` variants |
@@ -65,8 +67,17 @@ export default function App() {
 | `NavLink` | Navigation link with active state and accent highlight |
 | `Table` | Structural table primitive (`Table`, `Head`, `Body`, `Row`, `Cell`) |
 | `CodeBlock` | Syntax-highlighted code with tab support and prompt variant |
+| `ButtonGroup` | Visually joined set of related buttons |
+| `SplitButton` | Primary action with a dropdown of alternatives |
+| `Chip` | Compact label for filters, selections, and status |
+| `Combobox` | Searchable single-value form field |
+| `ColorPicker` | Color input with swatch trigger and presets |
+| `ColorSwatch` | Clickable color sample |
+| `Progress` | Progress bar |
+| `SegmentedControl` | Single choice from a short row of options |
+| `Stack` / `Row` | Vertical and horizontal layout primitives |
 
-### Molecules (17)
+### Molecules (26)
 | Component | Description |
 |-----------|-------------|
 | `FormField` | Label + input + helper/error text composition |
@@ -86,6 +97,20 @@ export default function App() {
 | `DateRangePicker` | Date range calendar picker |
 | `FileUpload` | Drag-and-drop file upload with preview |
 | `Timeline` | Vertical event/activity timeline |
+| `Menu` | Dropdown menu with groups and separators |
+| `NavMenu` | Sidebar or horizontal navigation with nested items |
+| `PageHeader` | Page title with breadcrumb and actions |
+| `Stepper` | Progress through a multi-step flow |
+| `Toast` | Notifications via `ToastProvider` and `useToast` |
+| `FilterSearch` / `FilterSelect` / `FilterMultiSelect` / `FilterDateRange` | Filter bar controls |
+
+### Charts (4)
+| Component | Description |
+|-----------|-------------|
+| `SparkLine` | Compact inline trend line |
+| `AreaChart` | Filled line chart for time series, single or multi-series |
+| `BarChart` | Vertical bars for comparing categories |
+| `DonutChart` | Ring chart for proportions |
 
 ---
 
@@ -120,13 +145,16 @@ See [`docs/COMPONENT_MANIFEST_SPEC.md`](docs/COMPONENT_MANIFEST_SPEC.md) for the
 
 ## MCP Server
 
-Connect Lucent UI's manifest layer to your AI coding tool. The server exposes three tools:
+Connect Lucent UI's manifest layer to your AI coding tool. The server covers every component and exposes these tools:
 
 | Tool | Description |
 |------|-------------|
 | `list_components` | All component names and tiers |
 | `get_component_manifest(name)` | Full manifest JSON for a component |
-| `search_components(query)` | Components matching a natural-language description |
+| `search_components(query)` | Components and patterns matching a natural-language description |
+| `get_composition_pattern(name?, category?)` | Working multi-component layouts |
+| `get_design_rules(section?)` | Spacing, typography, color, and layout rules |
+| `list_presets` / `get_preset_config(...)` | Theme presets and ready-to-use provider config |
 
 ### Cursor
 
@@ -136,7 +164,7 @@ Connect Lucent UI's manifest layer to your AI coding tool. The server exposes th
   "mcpServers": {
     "lucent-ui": {
       "command": "npx",
-      "args": ["lucent-mcp"]
+      "args": ["-y", "-p", "lucent-ui", "lucent-mcp"]
     }
   }
 }
@@ -150,7 +178,7 @@ Connect Lucent UI's manifest layer to your AI coding tool. The server exposes th
   "mcpServers": {
     "lucent-ui": {
       "command": "npx",
-      "args": ["lucent-mcp"]
+      "args": ["-y", "-p", "lucent-ui", "lucent-mcp"]
     }
   }
 }

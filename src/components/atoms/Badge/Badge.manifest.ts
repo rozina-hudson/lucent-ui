@@ -17,6 +17,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'size', type: 'enum', required: false, default: 'md', description: 'Controls height and font size.', enumValues: ['sm', 'md'] },
     { name: 'dot', type: 'boolean', required: false, default: 'false', description: 'Prepends a coloured dot indicator.' },
     { name: 'children', type: 'ReactNode', required: true, description: 'Badge label.' },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
   usageExamples: [
     { title: 'Status', code: `<Badge variant="success" dot>Active</Badge>` },

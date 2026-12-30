@@ -207,6 +207,18 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
         'to the card\'s top border-radius. Cards without media default to overflow:visible so nested child ' +
         'shadows (e.g. an elevated Card inside a Collapsible) are never cut off.',
     },
+    {
+      name: 'CardBleed.children',
+      type: 'ReactNode',
+      required: true,
+      description: 'Content that extends to the card edges, ignoring its horizontal padding.',
+    },
+    {
+      name: 'CardBleed.style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles for the bleed wrapper.',
+    },
   ],
 
   usageExamples: [

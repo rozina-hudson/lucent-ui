@@ -21,6 +21,18 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'formatValue', type: 'custom', required: false, description: 'Custom value formatter function.' },
     { name: 'barGap', type: 'number', required: false, default: '0.3', description: 'Gap between bars (0–1 fraction of slot width).' },
     { name: 'barRadius', type: 'number', required: false, default: '2', description: 'Corner radius on bar tops.' },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      required: false,
+      description: 'Accessible label for the chart. Summarise what the data shows.',
+    },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
   usageExamples: [
     { title: 'Basic', code: `<BarChart data={[{ label: 'Jan', value: 40 }, { label: 'Feb', value: 65 }, { label: 'Mar', value: 50 }]} />` },

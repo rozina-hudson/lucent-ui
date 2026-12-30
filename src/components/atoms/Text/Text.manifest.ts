@@ -97,6 +97,48 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
         'This is the official escape hatch for one-off styling outside the token system — e.g. a custom ' +
         'color via style={{ color: "var(--my-green)" }}. See docs/style-escape-hatch.md.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      required: false,
+      description: 'HTML id of the root element.',
+    },
+    {
+      name: 'htmlFor',
+      type: 'string',
+      required: false,
+      description: 'Id of the form control this text labels. Use with as="label".',
+    },
+    {
+      name: 'className',
+      type: 'string',
+      required: false,
+      description: 'CSS class for the root element.',
+    },
+    {
+      name: 'onClick',
+      type: 'function',
+      required: false,
+      description: 'Click handler. For actions, use Button or NavLink so the control is keyboard accessible.',
+    },
+    {
+      name: 'title',
+      type: 'string',
+      required: false,
+      description: 'Native browser tooltip, useful with truncate.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      required: false,
+      description: 'Accessible name for the element when no visible text labels it.',
+    },
+    {
+      name: 'aria-hidden',
+      type: 'boolean',
+      required: false,
+      description: 'Hides decorative text from assistive technology.',
+    },
   ],
 
   usageExamples: [

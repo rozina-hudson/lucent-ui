@@ -23,14 +23,30 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'disabled', type: 'boolean', required: false, default: 'false', description: 'Dims the swatch and prevents interaction.' },
     { name: 'title', type: 'string', required: false, description: 'Tooltip text. Defaults to the color value.' },
     { name: 'style', type: 'CSSProperties', required: false, description: 'Inline styles applied to the swatch button.' },
+    {
+      name: 'shape',
+      type: 'enum',
+      required: false,
+      default: 'circle',
+      description: 'Outline of the swatch.',
+    },
+    {
+      name: 'showCheckerboard',
+      type: 'boolean',
+      required: false,
+      default: 'false',
+      description: 'Shows a checkerboard underneath. Use when the color may be transparent.',
+    },
   ],
 
   usageExamples: [
     {
       title: 'Static palette',
-      code: `['#ef4444', '#f97316', '#22c55e'].map(c => (
-  <ColorSwatch key={c} color={c} />
-))`,
+      code: `<Row gap="2">
+  {['#ef4444', '#f97316', '#22c55e'].map(c => (
+    <ColorSwatch key={c} color={c} />
+  ))}
+</Row>`,
     },
     {
       title: 'Selectable swatch',

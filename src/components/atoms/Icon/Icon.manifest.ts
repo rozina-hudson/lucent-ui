@@ -44,6 +44,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'CSS colour value. Defaults to currentColor (inherits from parent).',
     },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
 
   usageExamples: [

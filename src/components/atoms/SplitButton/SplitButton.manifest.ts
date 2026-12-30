@@ -35,11 +35,11 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     },
     {
       title: 'Outline with leftIcon',
-      code: `<SplitButton variant="outline" leftIcon={<Icon name="deploy" />} onClick={deploy} menuItems={[{ label: 'Deploy to staging', onSelect: deployStaging }, { label: 'Rollback', onSelect: rollback, danger: true }]}>Deploy</SplitButton>`,
+      code: `<SplitButton variant="outline" leftIcon={<Icon><Upload /></Icon>} onClick={deploy} menuItems={[{ label: 'Deploy to staging', onSelect: deployStaging }, { label: 'Rollback', onSelect: rollback, danger: true }]}>Deploy</SplitButton>`,
     },
     {
       title: 'Menu items with icons',
-      code: `<SplitButton onClick={handleSave} menuItems={[{ label: 'Save as draft', onSelect: handleDraft, icon: <Icon name="file" /> }, { label: 'Export', onSelect: handleExport, icon: <Icon name="download" /> }]}>Save</SplitButton>`,
+      code: `<SplitButton onClick={handleSave} menuItems={[{ label: 'Save as draft', onSelect: handleDraft, icon: <Icon><File /></Icon> }, { label: 'Export', onSelect: handleExport, icon: <Icon><Download /></Icon> }]}>Save</SplitButton>`,
     },
     {
       title: 'Small ghost bordered (issue #90 use case)',

@@ -44,6 +44,8 @@ export interface PropDescriptor {
   description: string;
   /** For enum types — the allowed values */
   enumValues?: readonly string[];
+  /** Exact TypeScript type, e.g. a callback signature. Filled in from the source by the MCP registry. */
+  tsType?: string;
 }
 
 // ─── Usage example ──────────────────────────────────────────────────────────

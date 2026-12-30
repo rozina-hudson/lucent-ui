@@ -113,6 +113,25 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Form field name.',
     },
+    {
+      name: 'autoFocus',
+      type: 'boolean',
+      required: false,
+      default: 'false',
+      description: 'Focuses the input on mount.',
+    },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      required: false,
+      description: 'Accessible name for the element when no visible text labels it.',
+    },
   ],
 
   usageExamples: [

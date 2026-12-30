@@ -79,6 +79,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
         'Renders a copy-to-clipboard button. ' +
         'Shows a "Copied!" confirmation for 2 s on success.',
     },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
 
   usageExamples: [

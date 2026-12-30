@@ -69,7 +69,13 @@ export { MyComponent } from './MyComponent';
 export { MyComponentManifest } from './MyComponent.manifest';
 ```
 
-Then add both exports to `src/components/atoms/index.ts` (or `molecules/index.ts`).
+Then:
+
+1. Add both exports to `src/components/atoms/index.ts` (or `molecules/index.ts`).
+2. Register the manifest in `server/manifests.ts` so the MCP server can find it.
+3. Run `pnpm generate:props` and commit the result. It reads required flags, enum values, and types from the component source, and lists any prop the manifest misses or gets wrong. Run it again whenever a component's props change.
+
+Tests fail if a manifest is unregistered, out of step with the source, or contains an example that doesn't compile.
 
 ---
 

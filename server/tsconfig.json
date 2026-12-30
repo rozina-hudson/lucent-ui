@@ -16,6 +16,7 @@
     "../src/components/**/*.manifest.ts"
   ],
   "exclude": [
+    "./**/*.test.ts",
     "../src/**/*.test.ts"
   ]
 }

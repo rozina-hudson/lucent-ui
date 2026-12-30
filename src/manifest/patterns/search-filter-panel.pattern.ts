@@ -82,7 +82,7 @@ const clearAll = () => {
         <Select
           label="Category"
           value={category}
-          onChange={setCategory}
+          onChange={(e) => setCategory(e.target.value)}
           options={[
             { value: 'design', label: 'Design' },
             { value: 'engineering', label: 'Engineering' },
@@ -108,7 +108,7 @@ const clearAll = () => {
         <Select
           label="Sort by"
           value={sortBy}
-          onChange={setSortBy}
+          onChange={(e) => setSortBy(e.target.value)}
           options={[
             { value: 'newest', label: 'Newest first' },
             { value: 'oldest', label: 'Oldest first' },
@@ -149,10 +149,10 @@ const clearAll = () => {
     <SearchInput placeholder="Search…" value={search} onChange={setSearch} />
 
     <Stack gap="3">
-      <Select label="Category" value={category} onChange={setCategory} options={categoryOptions} />
+      <Select label="Category" value={category} onChange={(e) => setCategory(e.target.value)} options={categoryOptions} />
       <MultiSelect label="Tags" value={tags} onChange={setTags} options={tagOptions} />
       <DateRangePicker label="Date range" value={dateRange} onChange={setDateRange} />
-      <Select label="Sort by" value={sortBy} onChange={setSortBy} options={sortOptions} />
+      <Select label="Sort by" value={sortBy} onChange={(e) => setSortBy(e.target.value)} options={sortOptions} />
     </Stack>
 
     {activeFilters.length > 0 && (

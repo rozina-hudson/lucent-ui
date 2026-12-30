@@ -78,7 +78,9 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
   usageExamples: [
     {
       title: 'Basic sortable table',
-      code: `<DataTable
+      code: `const users = [{ name: 'Ada', role: 'Admin', status: 'Active' }];
+
+<DataTable
   columns={[
     { key: 'name', header: 'Name', sortable: true },
     { key: 'role', header: 'Role', sortable: true },
@@ -89,7 +91,9 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     },
     {
       title: 'Sortable + filterable table',
-      code: `<DataTable
+      code: `const users = [{ name: 'Ada', role: 'Admin', status: 'Active' }];
+
+<DataTable
   columns={[
     { key: 'name', header: 'Name', sortable: true, filterable: true },
     { key: 'role', header: 'Role', filterable: true },

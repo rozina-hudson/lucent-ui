@@ -51,7 +51,7 @@ Card (elevated, padding="lg", media=<img>)
       code: `<Card variant="outline" padding="lg" hoverable style={{ width: 340 }}>
   <Stack gap="4">
     <Row gap="3" align="start">
-      <Icon size={20} color="var(--lucent-text-secondary)"><File /></Icon>
+      <Icon size="lg" color="var(--lucent-text-secondary)"><File /></Icon>
       <Stack gap="1" style={{ flex: 1 }}>
         <Text size="md" weight="semibold">Design Tokens at Scale</Text>
         <Text size="xs" color="secondary">Published Mar 15, 2026</Text>

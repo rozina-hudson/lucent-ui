@@ -53,6 +53,20 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Inline style overrides for the root container.',
     },
+    {
+      name: 'variant',
+      type: 'enum',
+      required: false,
+      default: 'underline',
+      description: 'Visual style of the tab list.',
+    },
+    {
+      name: 'size',
+      type: 'enum',
+      required: false,
+      default: 'md',
+      description: 'Controls font size and padding.',
+    },
   ],
 
   usageExamples: [
