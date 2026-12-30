@@ -1,0 +1,127 @@
+{
+  "components": [
+    {
+      "id": "root",
+      "component": "Card",
+      "padding": "lg",
+      "children": [
+        "form"
+      ]
+    },
+    {
+      "id": "form",
+      "component": "Stack",
+      "gap": "4",
+      "children": [
+        "heading",
+        "title",
+        "severity",
+        "blocks",
+        "steps",
+        "actions"
+      ]
+    },
+    {
+      "id": "heading",
+      "component": "Text",
+      "text": "Report a bug",
+      "as": "h2",
+      "size": "xl",
+      "weight": "semibold"
+    },
+    {
+      "id": "title",
+      "component": "Input",
+      "label": "Title",
+      "placeholder": "Short summary of the problem",
+      "value": {
+        "@path": "/title"
+      }
+    },
+    {
+      "id": "severity",
+      "component": "Select",
+      "label": "Severity",
+      "placeholder": "Choose a severity",
+      "value": {
+        "@path": "/severity"
+      },
+      "options": [
+        {
+          "value": "critical",
+          "label": "Critical"
+        },
+        {
+          "value": "high",
+          "label": "High"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "component": "Toggle",
+      "label": "Blocks release",
+      "helperText": "Turn on if this must be fixed before shipping.",
+      "checked": {
+        "@path": "/blocksRelease"
+      }
+    },
+    {
+      "id": "steps",
+      "component": "Input",
+      "label": "Steps to reproduce",
+      "placeholder": "1. Open... 2. Click... 3. See...",
+      "helperText": "Separate steps with numbers.",
+      "value": {
+        "@path": "/steps"
+      }
+    },
+    {
+      "id": "actions",
+      "component": "Row",
+      "justify": "end",
+      "children": [
+        "submit"
+      ]
+    },
+    {
+      "id": "submit",
+      "component": "Button",
+      "text": "Submit bug report",
+      "variant": "primary",
+      "action": {
+        "event": {
+          "name": "submit_bug_report",
+          "context": {
+            "title": {
+              "@path": "/title"
+            },
+            "severity": {
+              "@path": "/severity"
+            },
+            "blocksRelease": {
+              "@path": "/blocksRelease"
+            },
+            "steps": {
+              "@path": "/steps"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "data": {
+    "title": "",
+    "severity": "",
+    "blocksRelease": false,
+    "steps": ""
+  }
+}

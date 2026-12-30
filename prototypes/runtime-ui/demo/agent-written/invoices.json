@@ -1,0 +1,251 @@
+{
+  "components": [
+    {
+      "id": "root",
+      "component": "Stack",
+      "gap": "6",
+      "children": [
+        "title",
+        "sample",
+        "table-card",
+        "chart-card",
+        "remind-card"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Open invoices",
+      "as": "h2",
+      "size": "2xl",
+      "weight": "bold"
+    },
+    {
+      "id": "sample",
+      "component": "Alert",
+      "variant": "info",
+      "title": "Sample data",
+      "text": "These invoices are placeholders. Share your invoice data to see real figures."
+    },
+    {
+      "id": "table-card",
+      "component": "Card",
+      "children": [
+        "table"
+      ]
+    },
+    {
+      "id": "table",
+      "component": "DataTable",
+      "pageSize": 10,
+      "rows": {
+        "@path": "/invoices"
+      },
+      "columns": [
+        {
+          "key": "invoice",
+          "header": "Invoice",
+          "sortable": true
+        },
+        {
+          "key": "customer",
+          "header": "Customer",
+          "sortable": true,
+          "filterable": true
+        },
+        {
+          "key": "amount",
+          "header": "Amount",
+          "align": "right"
+        },
+        {
+          "key": "due",
+          "header": "Due"
+        },
+        {
+          "key": "status",
+          "header": "Status",
+          "sortable": true,
+          "filterable": true
+        }
+      ]
+    },
+    {
+      "id": "chart-card",
+      "component": "Card",
+      "children": [
+        "chart-body"
+      ]
+    },
+    {
+      "id": "chart-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "chart-title",
+        "chart"
+      ]
+    },
+    {
+      "id": "chart-title",
+      "component": "Text",
+      "text": "Open total by due month (USD)",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "chart",
+      "component": "BarChart",
+      "data": {
+        "@path": "/monthly"
+      },
+      "height": 240,
+      "showValues": true,
+      "ariaLabel": "Open invoice totals by due month: October $1,200, November $850, December $2,400, January $640."
+    },
+    {
+      "id": "remind-card",
+      "component": "Card",
+      "children": [
+        "remind"
+      ]
+    },
+    {
+      "id": "remind",
+      "component": "Stack",
+      "gap": "4",
+      "children": [
+        "remind-title",
+        "pick",
+        "remind-actions"
+      ]
+    },
+    {
+      "id": "remind-title",
+      "component": "Text",
+      "text": "Send reminders",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "pick",
+      "component": "Select",
+      "label": "Invoice",
+      "placeholder": "Choose an invoice",
+      "value": {
+        "@path": "/selectedInvoice"
+      },
+      "options": [
+        {
+          "value": "INV-1041",
+          "label": "INV-1041 - Acme Co ($1,200.00)"
+        },
+        {
+          "value": "INV-1048",
+          "label": "INV-1048 - Northwind ($850.00)"
+        },
+        {
+          "value": "INV-1052",
+          "label": "INV-1052 - Globex ($2,400.00)"
+        },
+        {
+          "value": "INV-1057",
+          "label": "INV-1057 - Initech ($640.00)"
+        }
+      ]
+    },
+    {
+      "id": "remind-actions",
+      "component": "Row",
+      "gap": "3",
+      "wrap": true,
+      "children": [
+        "send-one",
+        "send-all"
+      ]
+    },
+    {
+      "id": "send-one",
+      "component": "Button",
+      "text": "Send reminder",
+      "variant": "primary",
+      "action": {
+        "event": {
+          "name": "send_reminder",
+          "context": {
+            "invoice": {
+              "@path": "/selectedInvoice"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "send-all",
+      "component": "Button",
+      "text": "Remind all 3 overdue",
+      "variant": "outline",
+      "action": {
+        "event": {
+          "name": "send_overdue_reminders",
+          "context": {
+            "invoices": "INV-1041, INV-1048, INV-1052"
+          }
+        }
+      }
+    }
+  ],
+  "data": {
+    "invoices": [
+      {
+        "invoice": "INV-1041",
+        "customer": "Acme Co",
+        "amount": "$1,200.00",
+        "due": "Oct 15, 2026",
+        "status": "Overdue"
+      },
+      {
+        "invoice": "INV-1048",
+        "customer": "Northwind",
+        "amount": "$850.00",
+        "due": "Nov 20, 2026",
+        "status": "Overdue"
+      },
+      {
+        "invoice": "INV-1052",
+        "customer": "Globex",
+        "amount": "$2,400.00",
+        "due": "Dec 12, 2026",
+        "status": "Overdue"
+      },
+      {
+        "invoice": "INV-1057",
+        "customer": "Initech",
+        "amount": "$640.00",
+        "due": "Jan 10, 2027",
+        "status": "Due soon"
+      }
+    ],
+    "monthly": [
+      {
+        "label": "Oct",
+        "value": 1200
+      },
+      {
+        "label": "Nov",
+        "value": 850
+      },
+      {
+        "label": "Dec",
+        "value": 2400
+      },
+      {
+        "label": "Jan",
+        "value": 640
+      }
+    ],
+    "selectedInvoice": ""
+  }
+}

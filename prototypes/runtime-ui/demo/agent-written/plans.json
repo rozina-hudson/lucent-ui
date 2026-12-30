@@ -1,0 +1,235 @@
+{
+  "components": [
+    {
+      "id": "root",
+      "component": "Stack",
+      "gap": "6",
+      "children": [
+        "title",
+        "sub",
+        "plans"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Choose a hosting plan",
+      "as": "h2",
+      "size": "2xl",
+      "weight": "bold"
+    },
+    {
+      "id": "sub",
+      "component": "Text",
+      "text": "Compare the three plans and pick the one that fits.",
+      "color": "secondary"
+    },
+    {
+      "id": "plans",
+      "component": "Row",
+      "gap": "4",
+      "align": "stretch",
+      "wrap": true,
+      "children": [
+        "basic",
+        "pro",
+        "team"
+      ]
+    },
+    {
+      "id": "basic",
+      "component": "Card",
+      "variant": "outline",
+      "padding": "lg",
+      "children": [
+        "basic-body"
+      ]
+    },
+    {
+      "id": "basic-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "basic-name",
+        "basic-price",
+        "basic-desc",
+        "basic-diff",
+        "basic-pick"
+      ]
+    },
+    {
+      "id": "basic-name",
+      "component": "Text",
+      "text": "Basic",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "basic-price",
+      "component": "Text",
+      "text": "$10",
+      "size": "3xl",
+      "weight": "bold"
+    },
+    {
+      "id": "basic-desc",
+      "component": "Text",
+      "text": "The lowest-cost option.",
+      "color": "secondary"
+    },
+    {
+      "id": "basic-diff",
+      "component": "Badge",
+      "text": "Lowest price",
+      "variant": "neutral"
+    },
+    {
+      "id": "basic-pick",
+      "component": "Button",
+      "text": "Choose Basic",
+      "variant": "outline",
+      "fullWidth": true,
+      "action": {
+        "event": {
+          "name": "choose_plan",
+          "context": {
+            "plan": "basic",
+            "price": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "pro",
+      "component": "Card",
+      "variant": "outline",
+      "padding": "lg",
+      "children": [
+        "pro-body"
+      ]
+    },
+    {
+      "id": "pro-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "pro-name",
+        "pro-price",
+        "pro-desc",
+        "pro-diff",
+        "pro-pick"
+      ]
+    },
+    {
+      "id": "pro-name",
+      "component": "Text",
+      "text": "Pro",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "pro-price",
+      "component": "Text",
+      "text": "$25",
+      "size": "3xl",
+      "weight": "bold"
+    },
+    {
+      "id": "pro-desc",
+      "component": "Text",
+      "text": "The middle option.",
+      "color": "secondary"
+    },
+    {
+      "id": "pro-diff",
+      "component": "Text",
+      "text": "$15 more than Basic",
+      "size": "sm",
+      "color": "secondary"
+    },
+    {
+      "id": "pro-pick",
+      "component": "Button",
+      "text": "Choose Pro",
+      "variant": "outline",
+      "fullWidth": true,
+      "action": {
+        "event": {
+          "name": "choose_plan",
+          "context": {
+            "plan": "pro",
+            "price": 25
+          }
+        }
+      }
+    },
+    {
+      "id": "team",
+      "component": "Card",
+      "variant": "outline",
+      "padding": "lg",
+      "children": [
+        "team-body"
+      ]
+    },
+    {
+      "id": "team-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "team-name",
+        "team-price",
+        "team-desc",
+        "team-diff",
+        "team-pick"
+      ]
+    },
+    {
+      "id": "team-name",
+      "component": "Text",
+      "text": "Team",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "team-price",
+      "component": "Text",
+      "text": "$60",
+      "size": "3xl",
+      "weight": "bold"
+    },
+    {
+      "id": "team-desc",
+      "component": "Text",
+      "text": "The top-priced option.",
+      "color": "secondary"
+    },
+    {
+      "id": "team-diff",
+      "component": "Text",
+      "text": "$35 more than Pro",
+      "size": "sm",
+      "color": "secondary"
+    },
+    {
+      "id": "team-pick",
+      "component": "Button",
+      "text": "Choose Team",
+      "variant": "outline",
+      "fullWidth": true,
+      "action": {
+        "event": {
+          "name": "choose_plan",
+          "context": {
+            "plan": "team",
+            "price": 60
+          }
+        }
+      }
+    }
+  ],
+  "data": {}
+}

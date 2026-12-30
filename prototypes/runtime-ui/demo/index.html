@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lucent runtime UI: local host</title>
+    <style>
+      body { font: 15px/1.5 system-ui; margin: 0 auto; padding: 24px; max-width: 760px; background: #faf9f7; }
+      nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      iframe { width: 100%; border: 1px solid #ddd; border-radius: 12px; background: #fff; }
+      #log { white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <nav id="examples"></nav>
+    <iframe id="view" title="Lucent view" sandbox="allow-scripts"></iframe>
+    <p id="log" role="status"></p>
+    <script type="module" src="./host.ts"></script>
+  </body>
+</html>

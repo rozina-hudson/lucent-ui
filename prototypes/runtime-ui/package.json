@@ -1,0 +1,34 @@
+{
+  "name": "lucent-runtime-ui-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --config vite.server.config.ts",
+    "demo": "pnpm build && vite --config demo/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@a2ui/react": "0.17.3",
+    "@a2ui/web_core": "0.19.1",
+    "@modelcontextprotocol/client": "^2.0.0",
+    "@modelcontextprotocol/core": "^2.0.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7",
+    "zod3": "npm:zod@3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.13",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vitest": "^4.1.12"
+  }
+}

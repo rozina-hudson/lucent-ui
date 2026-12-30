@@ -1,0 +1,347 @@
+{
+  "components": [
+    {
+      "id": "root",
+      "component": "Card",
+      "padding": "lg",
+      "children": [
+        "body"
+      ]
+    },
+    {
+      "id": "body",
+      "component": "Stack",
+      "gap": "5",
+      "children": [
+        "title",
+        "note",
+        "email",
+        "sms",
+        "digest",
+        "quiet",
+        "times",
+        "actions"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Notification settings",
+      "as": "h2",
+      "size": "xl",
+      "weight": "semibold"
+    },
+    {
+      "id": "note",
+      "component": "Text",
+      "text": "The values shown are starting points, not your saved settings. Changes apply when you save.",
+      "size": "sm",
+      "color": "secondary"
+    },
+    {
+      "id": "email",
+      "component": "Toggle",
+      "label": "Email",
+      "helperText": "Receive notifications by email.",
+      "checked": {
+        "@path": "/email"
+      }
+    },
+    {
+      "id": "sms",
+      "component": "Toggle",
+      "label": "SMS",
+      "helperText": "Receive notifications by text message.",
+      "checked": {
+        "@path": "/sms"
+      }
+    },
+    {
+      "id": "digest",
+      "component": "Toggle",
+      "label": "Weekly digest",
+      "helperText": "Get one summary each week.",
+      "checked": {
+        "@path": "/weeklyDigest"
+      }
+    },
+    {
+      "id": "quiet",
+      "component": "Toggle",
+      "label": "Quiet hours",
+      "helperText": "Pause notifications between the times below.",
+      "checked": {
+        "@path": "/quietHours"
+      }
+    },
+    {
+      "id": "times",
+      "component": "Row",
+      "gap": "4",
+      "wrap": true,
+      "children": [
+        "start",
+        "end"
+      ]
+    },
+    {
+      "id": "start",
+      "component": "Select",
+      "label": "Quiet from",
+      "value": {
+        "@path": "/quietStart"
+      },
+      "options": [
+        {
+          "value": "00:00",
+          "label": "12:00 AM"
+        },
+        {
+          "value": "01:00",
+          "label": "1:00 AM"
+        },
+        {
+          "value": "02:00",
+          "label": "2:00 AM"
+        },
+        {
+          "value": "03:00",
+          "label": "3:00 AM"
+        },
+        {
+          "value": "04:00",
+          "label": "4:00 AM"
+        },
+        {
+          "value": "05:00",
+          "label": "5:00 AM"
+        },
+        {
+          "value": "06:00",
+          "label": "6:00 AM"
+        },
+        {
+          "value": "07:00",
+          "label": "7:00 AM"
+        },
+        {
+          "value": "08:00",
+          "label": "8:00 AM"
+        },
+        {
+          "value": "09:00",
+          "label": "9:00 AM"
+        },
+        {
+          "value": "10:00",
+          "label": "10:00 AM"
+        },
+        {
+          "value": "11:00",
+          "label": "11:00 AM"
+        },
+        {
+          "value": "12:00",
+          "label": "12:00 PM"
+        },
+        {
+          "value": "13:00",
+          "label": "1:00 PM"
+        },
+        {
+          "value": "14:00",
+          "label": "2:00 PM"
+        },
+        {
+          "value": "15:00",
+          "label": "3:00 PM"
+        },
+        {
+          "value": "16:00",
+          "label": "4:00 PM"
+        },
+        {
+          "value": "17:00",
+          "label": "5:00 PM"
+        },
+        {
+          "value": "18:00",
+          "label": "6:00 PM"
+        },
+        {
+          "value": "19:00",
+          "label": "7:00 PM"
+        },
+        {
+          "value": "20:00",
+          "label": "8:00 PM"
+        },
+        {
+          "value": "21:00",
+          "label": "9:00 PM"
+        },
+        {
+          "value": "22:00",
+          "label": "10:00 PM"
+        },
+        {
+          "value": "23:00",
+          "label": "11:00 PM"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "component": "Select",
+      "label": "Quiet until",
+      "value": {
+        "@path": "/quietEnd"
+      },
+      "options": [
+        {
+          "value": "00:00",
+          "label": "12:00 AM"
+        },
+        {
+          "value": "01:00",
+          "label": "1:00 AM"
+        },
+        {
+          "value": "02:00",
+          "label": "2:00 AM"
+        },
+        {
+          "value": "03:00",
+          "label": "3:00 AM"
+        },
+        {
+          "value": "04:00",
+          "label": "4:00 AM"
+        },
+        {
+          "value": "05:00",
+          "label": "5:00 AM"
+        },
+        {
+          "value": "06:00",
+          "label": "6:00 AM"
+        },
+        {
+          "value": "07:00",
+          "label": "7:00 AM"
+        },
+        {
+          "value": "08:00",
+          "label": "8:00 AM"
+        },
+        {
+          "value": "09:00",
+          "label": "9:00 AM"
+        },
+        {
+          "value": "10:00",
+          "label": "10:00 AM"
+        },
+        {
+          "value": "11:00",
+          "label": "11:00 AM"
+        },
+        {
+          "value": "12:00",
+          "label": "12:00 PM"
+        },
+        {
+          "value": "13:00",
+          "label": "1:00 PM"
+        },
+        {
+          "value": "14:00",
+          "label": "2:00 PM"
+        },
+        {
+          "value": "15:00",
+          "label": "3:00 PM"
+        },
+        {
+          "value": "16:00",
+          "label": "4:00 PM"
+        },
+        {
+          "value": "17:00",
+          "label": "5:00 PM"
+        },
+        {
+          "value": "18:00",
+          "label": "6:00 PM"
+        },
+        {
+          "value": "19:00",
+          "label": "7:00 PM"
+        },
+        {
+          "value": "20:00",
+          "label": "8:00 PM"
+        },
+        {
+          "value": "21:00",
+          "label": "9:00 PM"
+        },
+        {
+          "value": "22:00",
+          "label": "10:00 PM"
+        },
+        {
+          "value": "23:00",
+          "label": "11:00 PM"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "component": "Row",
+      "justify": "end",
+      "children": [
+        "save"
+      ]
+    },
+    {
+      "id": "save",
+      "component": "Button",
+      "text": "Save settings",
+      "variant": "primary",
+      "action": {
+        "event": {
+          "name": "save_notification_settings",
+          "context": {
+            "email": {
+              "@path": "/email"
+            },
+            "sms": {
+              "@path": "/sms"
+            },
+            "weeklyDigest": {
+              "@path": "/weeklyDigest"
+            },
+            "quietHours": {
+              "@path": "/quietHours"
+            },
+            "quietStart": {
+              "@path": "/quietStart"
+            },
+            "quietEnd": {
+              "@path": "/quietEnd"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "data": {
+    "email": true,
+    "sms": false,
+    "weeklyDigest": true,
+    "quietHours": false,
+    "quietStart": "22:00",
+    "quietEnd": "07:00"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "components": [
+    {
+      "id": "root",
+      "component": "Stack",
+      "gap": "5",
+      "children": [
+        "head",
+        "alert",
+        "next"
+      ]
+    },
+    {
+      "id": "head",
+      "component": "Row",
+      "justify": "between",
+      "align": "center",
+      "children": [
+        "title",
+        "badge"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Deploy status",
+      "as": "h2",
+      "size": "2xl",
+      "weight": "bold"
+    },
+    {
+      "id": "badge",
+      "component": "Badge",
+      "text": "Failed",
+      "variant": "danger",
+      "dot": true
+    },
+    {
+      "id": "alert",
+      "component": "Alert",
+      "variant": "danger",
+      "title": "Database migration failed",
+      "text": "The deploy stopped at the database migration step. Check the logs and the database state before retrying, because the migration may have been partly applied."
+    },
+    {
+      "id": "next",
+      "component": "Card",
+      "padding": "lg",
+      "children": [
+        "next-body"
+      ]
+    },
+    {
+      "id": "next-body",
+      "component": "Stack",
+      "gap": "4",
+      "children": [
+        "next-title",
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "next-title",
+      "component": "Text",
+      "text": "What you can do next",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "s1",
+      "component": "Row",
+      "gap": "4",
+      "justify": "between",
+      "align": "center",
+      "wrap": true,
+      "children": [
+        "s1-text",
+        "s1-btn"
+      ]
+    },
+    {
+      "id": "s1-text",
+      "component": "Stack",
+      "gap": "1",
+      "children": [
+        "s1-h",
+        "s1-d"
+      ]
+    },
+    {
+      "id": "s1-h",
+      "component": "Text",
+      "text": "1. Find the cause",
+      "weight": "medium"
+    },
+    {
+      "id": "s1-d",
+      "component": "Text",
+      "text": "Read the migration logs to see which statement failed.",
+      "size": "sm",
+      "color": "secondary"
+    },
+    {
+      "id": "s1-btn",
+      "component": "Button",
+      "text": "View logs",
+      "variant": "primary",
+      "action": {
+        "event": {
+          "name": "view_migration_logs",
+          "context": {
+            "step": "database_migration"
+          }
+        }
+      }
+    },
+    {
+      "id": "s2",
+      "component": "Row",
+      "gap": "4",
+      "justify": "between",
+      "align": "center",
+      "wrap": true,
+      "children": [
+        "s2-text",
+        "s2-btn"
+      ]
+    },
+    {
+      "id": "s2-text",
+      "component": "Stack",
+      "gap": "1",
+      "children": [
+        "s2-h",
+        "s2-d"
+      ]
+    },
+    {
+      "id": "s2-h",
+      "component": "Text",
+      "text": "2. Retry",
+      "weight": "medium"
+    },
+    {
+      "id": "s2-d",
+      "component": "Text",
+      "text": "Run the migration again once the cause is fixed.",
+      "size": "sm",
+      "color": "secondary"
+    },
+    {
+      "id": "s2-btn",
+      "component": "Button",
+      "text": "Retry migration",
+      "variant": "outline",
+      "action": {
+        "event": {
+          "name": "retry_migration",
+          "context": {
+            "step": "database_migration"
+          }
+        }
+      }
+    },
+    {
+      "id": "s3",
+      "component": "Row",
+      "gap": "4",
+      "justify": "between",
+      "align": "center",
+      "wrap": true,
+      "children": [
+        "s3-text",
+        "s3-btn"
+      ]
+    },
+    {
+      "id": "s3-text",
+      "component": "Stack",
+      "gap": "1",
+      "children": [
+        "s3-h",
+        "s3-d"
+      ]
+    },
+    {
+      "id": "s3-h",
+      "component": "Text",
+      "text": "3. Roll back",
+      "weight": "medium"
+    },
+    {
+      "id": "s3-d",
+      "component": "Text",
+      "text": "Return to the previous version if you cannot fix it quickly.",
+      "size": "sm",
+      "color": "secondary"
+    },
+    {
+      "id": "s3-btn",
+      "component": "Button",
+      "text": "Roll back",
+      "variant": "danger-outline",
+      "action": {
+        "event": {
+          "name": "roll_back_deploy",
+          "context": {
+            "step": "database_migration"
+          }
+        }
+      }
+    }
+  ],
+  "data": {}
+}

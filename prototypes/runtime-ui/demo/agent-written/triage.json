@@ -1,0 +1,393 @@
+{
+  "components": [
+    {
+      "id": "root",
+      "component": "Stack",
+      "gap": "4",
+      "children": [
+        "title",
+        "sub",
+        "login",
+        "export",
+        "typo",
+        "actions"
+      ]
+    },
+    {
+      "id": "title",
+      "component": "Text",
+      "text": "Triage support tickets",
+      "as": "h2",
+      "size": "2xl",
+      "weight": "bold"
+    },
+    {
+      "id": "sub",
+      "component": "Text",
+      "text": "Sorted by urgency. Adjust the priority and choose a next step for each.",
+      "color": "secondary"
+    },
+    {
+      "id": "login",
+      "component": "Card",
+      "status": "danger",
+      "children": [
+        "login-body"
+      ]
+    },
+    {
+      "id": "login-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "login-head",
+        "login-fields"
+      ]
+    },
+    {
+      "id": "login-head",
+      "component": "Row",
+      "justify": "between",
+      "align": "center",
+      "children": [
+        "login-name",
+        "login-badge"
+      ]
+    },
+    {
+      "id": "login-name",
+      "component": "Text",
+      "text": "Login broken",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "login-badge",
+      "component": "Badge",
+      "text": "Reported: Urgent",
+      "variant": "danger"
+    },
+    {
+      "id": "login-fields",
+      "component": "Row",
+      "gap": "4",
+      "wrap": true,
+      "children": [
+        "login-priority",
+        "login-next"
+      ]
+    },
+    {
+      "id": "login-priority",
+      "component": "Select",
+      "label": "Priority",
+      "value": {
+        "@path": "/login/priority"
+      },
+      "options": [
+        {
+          "value": "urgent",
+          "label": "Urgent"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "id": "login-next",
+      "component": "Select",
+      "label": "Next step",
+      "value": {
+        "@path": "/login/next"
+      },
+      "options": [
+        {
+          "value": "now",
+          "label": "Work on now"
+        },
+        {
+          "value": "schedule",
+          "label": "Schedule"
+        },
+        {
+          "value": "backlog",
+          "label": "Add to backlog"
+        },
+        {
+          "value": "info",
+          "label": "Ask for details"
+        },
+        {
+          "value": "close",
+          "label": "Close"
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "component": "Card",
+      "status": "warning",
+      "children": [
+        "export-body"
+      ]
+    },
+    {
+      "id": "export-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "export-head",
+        "export-fields"
+      ]
+    },
+    {
+      "id": "export-head",
+      "component": "Row",
+      "justify": "between",
+      "align": "center",
+      "children": [
+        "export-name",
+        "export-badge"
+      ]
+    },
+    {
+      "id": "export-name",
+      "component": "Text",
+      "text": "Export is slow",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "export-badge",
+      "component": "Badge",
+      "text": "Reported: Medium",
+      "variant": "warning"
+    },
+    {
+      "id": "export-fields",
+      "component": "Row",
+      "gap": "4",
+      "wrap": true,
+      "children": [
+        "export-priority",
+        "export-next"
+      ]
+    },
+    {
+      "id": "export-priority",
+      "component": "Select",
+      "label": "Priority",
+      "value": {
+        "@path": "/export/priority"
+      },
+      "options": [
+        {
+          "value": "urgent",
+          "label": "Urgent"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "id": "export-next",
+      "component": "Select",
+      "label": "Next step",
+      "value": {
+        "@path": "/export/next"
+      },
+      "options": [
+        {
+          "value": "now",
+          "label": "Work on now"
+        },
+        {
+          "value": "schedule",
+          "label": "Schedule"
+        },
+        {
+          "value": "backlog",
+          "label": "Add to backlog"
+        },
+        {
+          "value": "info",
+          "label": "Ask for details"
+        },
+        {
+          "value": "close",
+          "label": "Close"
+        }
+      ]
+    },
+    {
+      "id": "typo",
+      "component": "Card",
+      "status": "info",
+      "children": [
+        "typo-body"
+      ]
+    },
+    {
+      "id": "typo-body",
+      "component": "Stack",
+      "gap": "3",
+      "children": [
+        "typo-head",
+        "typo-fields"
+      ]
+    },
+    {
+      "id": "typo-head",
+      "component": "Row",
+      "justify": "between",
+      "align": "center",
+      "children": [
+        "typo-name",
+        "typo-badge"
+      ]
+    },
+    {
+      "id": "typo-name",
+      "component": "Text",
+      "text": "Typo on pricing page",
+      "as": "h3",
+      "size": "lg",
+      "weight": "semibold"
+    },
+    {
+      "id": "typo-badge",
+      "component": "Badge",
+      "text": "Reported: Low",
+      "variant": "info"
+    },
+    {
+      "id": "typo-fields",
+      "component": "Row",
+      "gap": "4",
+      "wrap": true,
+      "children": [
+        "typo-priority",
+        "typo-next"
+      ]
+    },
+    {
+      "id": "typo-priority",
+      "component": "Select",
+      "label": "Priority",
+      "value": {
+        "@path": "/typo/priority"
+      },
+      "options": [
+        {
+          "value": "urgent",
+          "label": "Urgent"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "low",
+          "label": "Low"
+        }
+      ]
+    },
+    {
+      "id": "typo-next",
+      "component": "Select",
+      "label": "Next step",
+      "value": {
+        "@path": "/typo/next"
+      },
+      "options": [
+        {
+          "value": "now",
+          "label": "Work on now"
+        },
+        {
+          "value": "schedule",
+          "label": "Schedule"
+        },
+        {
+          "value": "backlog",
+          "label": "Add to backlog"
+        },
+        {
+          "value": "info",
+          "label": "Ask for details"
+        },
+        {
+          "value": "close",
+          "label": "Close"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "component": "Row",
+      "justify": "end",
+      "children": [
+        "apply"
+      ]
+    },
+    {
+      "id": "apply",
+      "component": "Button",
+      "text": "Apply triage",
+      "variant": "primary",
+      "action": {
+        "event": {
+          "name": "apply_triage",
+          "context": {
+            "loginPriority": {
+              "@path": "/login/priority"
+            },
+            "loginNext": {
+              "@path": "/login/next"
+            },
+            "exportPriority": {
+              "@path": "/export/priority"
+            },
+            "exportNext": {
+              "@path": "/export/next"
+            },
+            "typoPriority": {
+              "@path": "/typo/priority"
+            },
+            "typoNext": {
+              "@path": "/typo/next"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "data": {
+    "login": {
+      "priority": "urgent",
+      "next": "now"
+    },
+    "export": {
+      "priority": "medium",
+      "next": "schedule"
+    },
+    "typo": {
+      "priority": "low",
+      "next": "backlog"
+    }
+  }
+}
