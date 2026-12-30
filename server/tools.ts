@@ -16,19 +16,35 @@ function findManifest(nameOrId: string): ComponentManifest | undefined {
   );
 }
 
-function scoreManifest(m: ComponentManifest, query: string): number {
-  const q = query.toLowerCase();
+const STOP_WORDS = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'with']);
+
+/** Lower-cased words, with a trailing plural "s" dropped so "tables" finds "table". */
+function queryTerms(query: string): string[] {
+  const words = query.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !STOP_WORDS.has(w));
+  return [...new Set(words.map((w) => (w.length > 3 ? w.replace(/([^s])s$/, '$1') : w)))];
+}
+
+/** Adds up the weight of every field that contains each query term. */
+function scoreFields(query: string, fields: readonly (readonly [text: string, weight: number])[]): number {
   let score = 0;
-  if (m.name.toLowerCase().includes(q)) score += 10;
-  if (m.id.toLowerCase().includes(q)) score += 8;
-  if (m.tier.toLowerCase().includes(q)) score += 5;
-  if (m.description.toLowerCase().includes(q)) score += 4;
-  if (m.designIntent.toLowerCase().includes(q)) score += 3;
-  for (const p of m.props) {
-    if (p.name.toLowerCase().includes(q)) score += 2;
-    if (p.description.toLowerCase().includes(q)) score += 1;
+  for (const term of queryTerms(query)) {
+    for (const [text, weight] of fields) {
+      if (text.toLowerCase().includes(term)) score += weight;
+    }
   }
   return score;
+}
+
+function scoreManifest(m: ComponentManifest, query: string): number {
+  return scoreFields(query, [
+    [m.name, 10],
+    [m.id, 8],
+    [m.tier, 5],
+    [m.description, 4],
+    [m.designIntent, 3],
+    [m.props.map((p) => p.name).join(' '), 2],
+    [m.props.map((p) => p.description).join(' '), 1],
+  ]);
 }
 
 function findPattern(nameOrId: string): CompositionPattern | undefined {
@@ -39,17 +55,14 @@ function findPattern(nameOrId: string): CompositionPattern | undefined {
 }
 
 function scorePattern(r: CompositionPattern, query: string): number {
-  const q = query.toLowerCase();
-  let score = 0;
-  if (r.name.toLowerCase().includes(q)) score += 10;
-  if (r.id.toLowerCase().includes(q)) score += 8;
-  if (r.category.toLowerCase().includes(q)) score += 5;
-  if (r.description.toLowerCase().includes(q)) score += 4;
-  if (r.designNotes.toLowerCase().includes(q)) score += 3;
-  for (const c of r.components) {
-    if (c.toLowerCase().includes(q)) score += 2;
-  }
-  return score;
+  return scoreFields(query, [
+    [r.name, 10],
+    [r.id, 8],
+    [r.category, 5],
+    [r.description, 4],
+    [r.designNotes, 3],
+    [r.components.join(' '), 2],
+  ]);
 }
 
 // ─── Tool registrations ──────────────────────────────────────────────────────

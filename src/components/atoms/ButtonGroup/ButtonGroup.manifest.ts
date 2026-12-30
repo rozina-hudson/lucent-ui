@@ -20,7 +20,7 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
   usageExamples: [
     {
       title: 'Toolbar',
-      code: `<ButtonGroup>\n  <Button variant="outline" leftIcon={<Icon name="bold" />} />\n  <Button variant="outline" leftIcon={<Icon name="italic" />} />\n  <Button variant="outline" leftIcon={<Icon name="underline" />} />\n</ButtonGroup>`,
+      code: `<ButtonGroup>\n  <Button variant="outline" aria-label="List view" leftIcon={<Icon><List /></Icon>} />\n  <Button variant="outline" aria-label="Grid view" leftIcon={<Icon><Grid /></Icon>} />\n  <Button variant="outline" aria-label="Dashboard view" leftIcon={<Icon><Dashboard /></Icon>} />\n</ButtonGroup>`,
     },
     {
       title: 'Action pair',

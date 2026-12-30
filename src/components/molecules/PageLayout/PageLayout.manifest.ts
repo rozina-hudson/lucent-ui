@@ -176,6 +176,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Inline style overrides for the outermost layout wrapper.',
     },
+    {
+      name: 'onSidebarCollapsedChange',
+      type: 'function',
+      required: false,
+      description: 'Called with the next collapsed state when the sidebar handle is clicked. The handle only renders when this is provided.',
+    },
   ],
 
   usageExamples: [

@@ -57,6 +57,63 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Secondary text below the label for additional context. Label becomes medium-weight for visual hierarchy.',
     },
+    {
+      name: 'RadioGroup.name',
+      type: 'string',
+      required: true,
+      description: 'Form field name shared by every radio in the group.',
+    },
+    {
+      name: 'RadioGroup.value',
+      type: 'string',
+      required: true,
+      description: 'Value of the selected radio.',
+    },
+    {
+      name: 'RadioGroup.onChange',
+      type: 'function',
+      required: true,
+      description: 'Called with the newly selected value, not an event.',
+    },
+    {
+      name: 'RadioGroup.disabled',
+      type: 'boolean',
+      required: false,
+      default: 'false',
+      description: 'Disables every radio in the group.',
+    },
+    {
+      name: 'RadioGroup.orientation',
+      type: 'enum',
+      required: false,
+      default: 'vertical',
+      description: 'Direction the radios are laid out in.',
+    },
+    {
+      name: 'RadioGroup.label',
+      type: 'string',
+      required: false,
+      description: 'Label for the group.',
+    },
+    {
+      name: 'RadioGroup.children',
+      type: 'ReactNode',
+      required: true,
+      description: 'The Radio elements in the group.',
+    },
+    {
+      name: 'RadioGroupUncontrolled.defaultValue',
+      type: 'string',
+      required: false,
+      default: '',
+      description: 'Initially selected value. RadioGroupUncontrolled manages its own state and otherwise takes the RadioGroup props.',
+    },
+    {
+      name: 'RadioGroupUncontrolled.onChange',
+      type: 'function',
+      required: false,
+      description: 'Called with the newly selected value, not an event.',
+    },
   ],
 
   usageExamples: [

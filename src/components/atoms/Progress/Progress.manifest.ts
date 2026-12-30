@@ -20,6 +20,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'warnAt', type: 'number', required: false, description: 'Value at which variant auto-switches to warning.' },
     { name: 'dangerAt', type: 'number', required: false, description: 'Value at which variant auto-switches to danger.' },
     { name: 'label', type: 'union', required: false, description: 'true shows percentage; ReactNode shows custom label.' },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
   usageExamples: [
     { title: 'Basic', code: `<Progress value={60} />` },

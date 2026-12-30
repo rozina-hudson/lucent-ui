@@ -63,6 +63,18 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       default: 'false',
       description: 'Stretches the control to fill its container, distributing options equally.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      required: false,
+      description: 'HTML id of the root element.',
+    },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
 
   usageExamples: [

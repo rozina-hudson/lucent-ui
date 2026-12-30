@@ -92,6 +92,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Inline style overrides for the outer wrapper.',
     },
+    {
+      name: 'trigger',
+      type: 'ReactNode',
+      required: false,
+      description: 'Custom trigger element that replaces the default input-style button.',
+    },
   ],
 
   usageExamples: [

@@ -76,6 +76,30 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'CSS class name passthrough.',
     },
+    {
+      name: 'id',
+      type: 'string',
+      required: false,
+      description: 'HTML id of the root element.',
+    },
+    {
+      name: 'role',
+      type: 'string',
+      required: false,
+      description: 'ARIA role for the root element. Prefer a semantic "as" element where one exists.',
+    },
+    {
+      name: 'aria-label',
+      type: 'string',
+      required: false,
+      description: 'Accessible name for the element when no visible text labels it.',
+    },
+    {
+      name: 'aria-labelledby',
+      type: 'string',
+      required: false,
+      description: 'Id of the element that labels this container.',
+    },
   ],
 
   usageExamples: [
@@ -93,7 +117,7 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     },
     {
       title: 'Icon + text',
-      code: `<Row gap="2" align="center">\n  <Icon name="check" size={16} />\n  <Text size="sm" color="success">Verified</Text>\n</Row>`,
+      code: `<Row gap="2" align="center">\n  <Icon size="sm"><Check /></Icon>\n  <Text size="sm" color="success">Verified</Text>\n</Row>`,
     },
     {
       title: 'Header with actions',

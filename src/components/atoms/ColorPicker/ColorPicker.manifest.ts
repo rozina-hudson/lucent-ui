@@ -35,12 +35,6 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       description: 'Visible label rendered above the swatch button.',
     },
     {
-      name: 'presets',
-      type: 'string[]',
-      required: false,
-      description: 'Array of hex color strings shown as clickable swatches. Defaults to a 16-color palette.',
-    },
-    {
       name: 'size',
       type: 'string',
       required: false,
@@ -81,6 +75,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Inline styles applied to the outer wrapper.',
     },
+    {
+      name: 'presetGroups',
+      type: 'array',
+      required: false,
+      description: 'Groups of preset swatches: { label, colors }[]. A dropdown to switch groups appears when there is more than one. Pass [] to hide presets.',
+    },
   ],
 
   usageExamples: [
@@ -95,12 +95,12 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
   value={accent}
   onChange={setAccent}
   label="Accent"
-  presets={['#111827', '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444', '#f97316', '#22c55e']}
+  presetGroups={[{ label: 'Brand', colors: ['#111827', '#3b82f6', '#8b5cf6', '#ec4899'] }]}
 />`,
     },
     {
       title: 'No presets',
-      code: `<ColorPicker value={color} onChange={setColor} presets={[]} label="Custom color" />`,
+      code: `<ColorPicker value={color} onChange={setColor} presetGroups={[]} label="Custom color" />`,
     },
     {
       title: 'Disabled',

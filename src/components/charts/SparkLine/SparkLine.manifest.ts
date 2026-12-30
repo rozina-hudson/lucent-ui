@@ -19,6 +19,24 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'filled', type: 'boolean', required: false, default: 'false', description: 'Show translucent area fill below the line.' },
     { name: 'strokeWidth', type: 'number', required: false, default: '1.5', description: 'Line stroke width.' },
     { name: 'smooth', type: 'boolean', required: false, default: 'true', description: 'Use smooth monotone-x curves.' },
+    {
+      name: 'formatTooltip',
+      type: 'function',
+      required: false,
+      description: 'Formats the tooltip text. Receives the value and its index.',
+    },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      required: false,
+      description: 'Accessible label for the chart. Summarise what the data shows.',
+    },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
   usageExamples: [
     { title: 'Basic', code: '<SparkLine data={[4, 7, 3, 8, 5, 9, 6]} />' },

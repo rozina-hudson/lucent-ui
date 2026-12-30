@@ -4,6 +4,8 @@
 
 **Short answer:** Yes — dramatically. Without MCP context, AI tools hallucinate prop names, fall back to raw HTML, and ignore design-system semantics. With the MCP server connected, they produce correct, composable, accessible code on the first attempt.
 
+> **Correction:** the "With MCP" login form in Task 1 does not compile. It passes `setRemember` straight to `Checkbox`, whose `onChange` receives an event, not a boolean. Its 12 / 12 score, and the totals that include it, are therefore too high. Treat these results as illustrative until the benchmark is rerun with automated type checking.
+
 ---
 
 ## Methodology

@@ -91,19 +91,19 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     },
     // ─── ToastOptions (per-toast, passed to toast()) ─────────────────
     {
-      name: 'title',
+      name: 'ToastOptions.title',
       type: 'string',
       required: true,
       description: 'Primary message line, rendered in semibold. Always visible.',
     },
     {
-      name: 'description',
+      name: 'ToastOptions.description',
       type: 'string',
       required: false,
       description: 'Secondary description text below the title. Supports multi-line via newline characters (\\n). Rendered in secondary color.',
     },
     {
-      name: 'variant',
+      name: 'ToastOptions.variant',
       type: 'enum',
       required: false,
       default: 'default',
@@ -111,23 +111,29 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       enumValues: ['default', 'success', 'warning', 'danger', 'info'],
     },
     {
-      name: 'duration (per-toast)',
+      name: 'ToastOptions.duration',
       type: 'number',
       required: false,
       default: '5000',
       description: 'Override the provider-level auto-dismiss duration for this specific toast. Pass Infinity to disable auto-dismiss.',
     },
     {
-      name: 'action',
+      name: 'ToastOptions.action',
       type: 'object',
       required: false,
       description: 'Inline action rendered beside the dismiss button. Object with { label: string, onClick: () => void, style?: "button" | "link" }. Button style renders a bordered pill button (default). Link style renders an underlined text link. Clicking fires onClick and auto-dismisses the toast.',
     },
     {
-      name: 'icon',
+      name: 'ToastOptions.icon',
       type: 'ReactNode',
       required: false,
       description: 'Custom icon to replace the built-in variant icon. Only used when variant is not "default". Pass null to suppress the icon entirely.',
+    },
+    {
+      name: 'children',
+      type: 'ReactNode',
+      required: true,
+      description: 'Your app. Any component inside can call useToast().',
     },
   ],
 

@@ -44,6 +44,19 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       default: '300',
       description: 'Milliseconds before the tooltip appears. Prevents flicker on fast cursor movement.',
     },
+    {
+      name: 'open',
+      type: 'boolean',
+      required: false,
+      description: 'Controls visibility. When set, hover no longer shows or hides the tooltip.',
+    },
+    {
+      name: 'interactive',
+      type: 'boolean',
+      required: false,
+      default: 'false',
+      description: 'Keeps the tooltip open while it is hovered and allows pointer events inside it.',
+    },
   ],
 
   usageExamples: [

@@ -88,7 +88,7 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     },
     {
       title: 'Active state with icon',
-      code: `<NavLink href="/settings" isActive icon={<Icon name="settings" size={16} />}>
+      code: `<NavLink href="/settings" isActive icon={<Icon size="sm"><Settings /></Icon>}>
   Settings
 </NavLink>`,
     },
@@ -96,7 +96,10 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       title: 'With react-router Link',
       code: `import { Link } from 'react-router-dom';
 
-<NavLink as={Link} to="/profile">Profile</NavLink>`,
+// NavLink passes href, so map it to the router's own prop.
+const RouterLink = ({ href, ...props }) => <Link to={href} {...props} />;
+
+<NavLink as={RouterLink} href="/profile">Profile</NavLink>`,
     },
     {
       title: 'Disabled',

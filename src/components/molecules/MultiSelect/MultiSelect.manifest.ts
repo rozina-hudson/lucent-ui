@@ -77,6 +77,24 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
       required: false,
       description: 'Inline style overrides for the outer wrapper.',
     },
+    {
+      name: 'label',
+      type: 'string',
+      required: false,
+      description: 'Visible label rendered with the field.',
+    },
+    {
+      name: 'helperText',
+      type: 'string',
+      required: false,
+      description: 'Supporting text for the field.',
+    },
+    {
+      name: 'errorText',
+      type: 'string',
+      required: false,
+      description: 'Validation error message for the field.',
+    },
   ],
 
   usageExamples: [

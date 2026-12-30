@@ -18,6 +18,18 @@ export const COMPONENT_MANIFEST: ComponentManifest = {
     { name: 'segmentGap', type: 'number', required: false, default: '2', description: 'Gap between segments in degrees.' },
     { name: 'centerLabel', type: 'custom', required: false, description: 'ReactNode displayed in the center of the ring.' },
     { name: 'startAngle', type: 'number', required: false, default: '0', description: 'Starting angle in degrees (0 = 12 o\'clock).' },
+    {
+      name: 'ariaLabel',
+      type: 'string',
+      required: false,
+      description: 'Accessible label for the chart. Summarise what the data shows.',
+    },
+    {
+      name: 'style',
+      type: 'object',
+      required: false,
+      description: 'Inline styles merged onto the root element.',
+    },
   ],
   usageExamples: [
     { title: 'Basic', code: `<DonutChart data={[{ label: 'A', value: 60 }, { label: 'B', value: 40 }]} />` },

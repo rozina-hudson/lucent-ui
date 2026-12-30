@@ -146,6 +146,13 @@ export const ButtonManifest: ComponentManifest = {
       required: false,
       description: 'Forwarded to the rendered `<a>` when `href` is set (e.g. `"noopener noreferrer"` for external links). Ignored when rendering as a button.',
     },
+    {
+      name: 'disableHoverStyles',
+      type: 'boolean',
+      required: false,
+      default: 'false',
+      description: 'Turns off the built-in hover styling. Use when a parent controls the hover state.',
+    },
   ],
   usageExamples: [
     {
